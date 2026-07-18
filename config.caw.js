@@ -7,14 +7,15 @@ import {
 import _version from "./version.js";
 export const addonType = ADDON_TYPE.BEHAVIOR;
 export const type = PLUGIN_TYPE.OBJECT;
-export const id = "skymen_mikal_3d_rotate_sdk_v2";
-export const name = "mikal 3d rotate sdk v2";
+export const id = "mikal_rotate_shape";
+export const name = "Rotate 3D";
 export const version = _version;
 export const minConstructVersion = undefined;
 export const author = "skymen";
 export const website = "https://www.construct.net";
 export const documentation = "https://www.construct.net";
-export const description = "-";
+export const description =
+  "SDK v2 drop-in replacement for mikal_rotate_shape: applies the rotation natively via the engine quaternion instead of a draw-hook matrix rewrite.";
 export const category = ADDON_CATEGORY.GENERAL;
 
 export const hasDomside = false;
@@ -79,45 +80,69 @@ export const info = {
 };
 
 export const properties = [
-  /*
+  // FROZEN ORDER — 4247 placed instances store these by id (source) and by
+  // index 0-8 (export). Do not remove, reorder or rename.
   {
-    type: PROPERTY_TYPE.INTEGER,
-    id: "property_id",
-    options: {
-      initialValue: 0,
-      interpolatable: false,
-
-      // minValue: 0, // omit to disable
-      // maxValue: 100, // omit to disable
-
-      // for type combo only
-      // items: [
-      //   {itemId1: "item name1" },
-      //   {itemId2: "item name2" },
-      // ],
-
-      // dragSpeedMultiplier: 1, // omit to disable
-
-      // for type object only
-      // allowedPluginIds: ["Sprite", "<world>"],
-
-      // for type link only
-      // linkCallback: function(instOrObj) {},
-      // linkText: "Link Text",
-      // callbackType:
-      //   "for-each-instance"
-      //   "once-for-type"
-
-      // for type info only
-      // infoCallback: function(inst) {},
-
-      // for type projectfile only (plugins only, Addon SDK v2, r426+)
-      // A dropdown list from which any project file in the project can be chosen.
-      // The property value at runtime is a relative path to fetch the project file from.
-      // filter: ".txt", // optional: filter list by file extension (e.g., ".txt" to only list .txt files)
-    },
-    name: "Property Name",
-    desc: "Property Description",
-  }
-  */
+    type: PROPERTY_TYPE.FLOAT,
+    id: "angle-x",
+    name: "Angle X",
+    desc: "Rotation around X in degrees.",
+    options: { initialValue: 0, interpolatable: true },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "angle-y",
+    name: "Angle Y",
+    desc: "Rotation around Y in degrees.",
+    options: { initialValue: 0, interpolatable: true },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "angle-z",
+    name: "Angle Z",
+    desc: "Rotation around Z in degrees (overridden by the instance 2D angle seed, like the original addon).",
+    options: { initialValue: 0, interpolatable: true },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "offset-x",
+    name: "Offset X",
+    desc: "Rotation center offset X (legacy; unsupported by the native port - a warning is logged if non-zero).",
+    options: { initialValue: 0 },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "offset-y",
+    name: "Offset Y",
+    desc: "Rotation center offset Y (legacy; unsupported by the native port).",
+    options: { initialValue: 0 },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "offset-z",
+    name: "Offset Z",
+    desc: "Rotation center offset Z (legacy; unsupported by the native port).",
+    options: { initialValue: 0 },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "scale-x",
+    name: "Scale X",
+    desc: "Legacy 3D scale (unsupported by the native port - a warning is logged if not 1).",
+    options: { initialValue: 1 },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "scale-y",
+    name: "Scale Y",
+    desc: "Legacy 3D scale (unsupported by the native port).",
+    options: { initialValue: 1 },
+  },
+  {
+    type: PROPERTY_TYPE.FLOAT,
+    id: "scale-z",
+    name: "Scale Z",
+    desc: "Legacy 3D scale (unsupported by the native port).",
+    options: { initialValue: 1 },
+  },
 ];

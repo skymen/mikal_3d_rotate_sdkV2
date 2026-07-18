@@ -1,117 +1,253 @@
 {
   "languageTag": "en-US",
-  "fileDescription": "Strings for sample_addon.",
+  "fileDescription": "Strings for mikal_rotate_shape.",
   "text": {
-    "plugins": {
-      "sample_addon": {
-        "name": "Sample Addon",
-        "description": "Description",
+    "behaviors": {
+      "mikal_rotate_shape": {
+        "name": "Rotate 3D",
+        "description": "SDK v2 drop-in replacement for mikal_rotate_shape: applies the rotation natively via the engine quaternion instead of a draw-hook matrix rewrite.",
         "help-url": "https://www.construct.net",
         "aceCategories": {
-          "Ace_Folders_In_Category_Folder": "Ace_Folders_In_Category_Folder",
-          "Aces_Files_In_Category_Folder": "Aces_Files_In_Category_Folder",
-          "Aces_In_Single_File": "Aces_In_Single_File"
+          "general": "general"
         },
-        "properties": {},
+        "properties": {
+          "angle-x": {
+            "name": "Angle X",
+            "desc": "Rotation around X in degrees."
+          },
+          "angle-y": {
+            "name": "Angle Y",
+            "desc": "Rotation around Y in degrees."
+          },
+          "angle-z": {
+            "name": "Angle Z",
+            "desc": "Rotation around Z in degrees (overridden by the instance 2D angle seed, like the original addon)."
+          },
+          "offset-x": {
+            "name": "Offset X",
+            "desc": "Rotation center offset X (legacy; unsupported by the native port - a warning is logged if non-zero)."
+          },
+          "offset-y": {
+            "name": "Offset Y",
+            "desc": "Rotation center offset Y (legacy; unsupported by the native port)."
+          },
+          "offset-z": {
+            "name": "Offset Z",
+            "desc": "Rotation center offset Z (legacy; unsupported by the native port)."
+          },
+          "scale-x": {
+            "name": "Scale X",
+            "desc": "Legacy 3D scale (unsupported by the native port - a warning is logged if not 1)."
+          },
+          "scale-y": {
+            "name": "Scale Y",
+            "desc": "Legacy 3D scale (unsupported by the native port)."
+          },
+          "scale-z": {
+            "name": "Scale Z",
+            "desc": "Legacy 3D scale (unsupported by the native port)."
+          }
+        },
         "actions": {
-          "ActionCombo": {
-            "list-name": "Sample Action Combo",
-            "display-text": "Sample Action Combo {0}",
-            "description": "This is a sample action",
+          "EnableFragLight": {
+            "list-name": "Enable frag light",
+            "display-text": "{my} Set frag light [i]{0}[/i]",
+            "description": "Legacy fragment-lighting toggle (no-op in the native port).",
             "params": {
-              "param1": {
-                "name": "Param1",
-                "desc": "This is a sample param",
-                "items": {
-                  "test": "test",
-                  "test2": "test2"
-                }
+              "enable": {
+                "name": "Enable",
+                "desc": "Enable."
               }
             }
           },
-          "Action": {
-            "list-name": "Sample Action",
-            "display-text": "Sample Action {0}",
-            "description": "This is a sample action",
+          "EnableQuaternion": {
+            "list-name": "Enable quaternion",
+            "display-text": "{my} Set quaternion mode [i]{0}[/i]",
+            "description": "Toggle quaternion mode (otherwise the euler angles are used).",
             "params": {
-              "param1": {
-                "name": "Param1",
-                "desc": "This is a sample param"
+              "enable": {
+                "name": "Enable",
+                "desc": "Enable."
               }
             }
           },
-          "AsyncAction": {
-            "list-name": "Sample Action Async",
-            "display-text": "Sample Action Async",
-            "description": "This is a sample action",
-            "params": {}
-          },
-          "SampleAction": {
-            "list-name": "Sample Action",
-            "display-text": "Sample Action {0}",
-            "description": "This is a sample action",
+          "RotateTowardsPosition": {
+            "list-name": "Rotate towards position",
+            "display-text": "{my} Rotate towards [b]{0}, {1}, {2}[/b] (angles {3},{4},{5}, up {6},{7},{8})",
+            "description": "Rotate to look at a 3D position, with additional euler offsets and an up vector.",
             "params": {
-              "param1": {
-                "name": "Param1",
-                "desc": "This is a sample param"
+              "x": {
+                "name": "X",
+                "desc": "Target X."
+              },
+              "y": {
+                "name": "Y",
+                "desc": "Target Y."
+              },
+              "z": {
+                "name": "Z",
+                "desc": "Target Z."
+              },
+              "angle-x": {
+                "name": "Angle X",
+                "desc": "Additional X rotation (degrees)."
+              },
+              "angle-y": {
+                "name": "Angle Y",
+                "desc": "Additional Y rotation (degrees)."
+              },
+              "angle-z": {
+                "name": "Angle Z",
+                "desc": "Additional Z rotation (degrees)."
+              },
+              "up-x": {
+                "name": "Up X",
+                "desc": "Up vector X."
+              },
+              "up-y": {
+                "name": "Up Y",
+                "desc": "Up vector Y."
+              },
+              "up-z": {
+                "name": "Up Z",
+                "desc": "Up vector Z."
+              }
+            }
+          },
+          "SetCenterOffset": {
+            "list-name": "Set center offset",
+            "display-text": "{my} Set center offset to [i]{0}, {1}, {2}[/i]",
+            "description": "Legacy rotation-center offset (unsupported by the native port; stored only).",
+            "params": {
+              "offset-x": {
+                "name": "Offset X",
+                "desc": "X offset."
+              },
+              "offset-y": {
+                "name": "Offset Y",
+                "desc": "Y offset."
+              },
+              "offset-z": {
+                "name": "Offset Z",
+                "desc": "Z offset."
+              }
+            }
+          },
+          "SetQuaternion": {
+            "list-name": "Set quaternion",
+            "display-text": "{my} Set quaternion to [i]{0}[/i]",
+            "description": "Set the rotation quaternion from a JSON array string [x,y,z,w] (enable quaternion mode to use it).",
+            "params": {
+              "quaternion": {
+                "name": "Quaternion",
+                "desc": "JSON array [x,y,z,w]."
+              }
+            }
+          },
+          "SetRotationAngles": {
+            "list-name": "Set rotation angles",
+            "display-text": "{my} Set rotation to [b]{0}, {1}, {2}[/b]",
+            "description": "Set the 3D rotation euler angles (degrees).",
+            "params": {
+              "angle-x": {
+                "name": "Angle X",
+                "desc": "X angle in degrees."
+              },
+              "angle-y": {
+                "name": "Angle Y",
+                "desc": "Y angle in degrees."
+              },
+              "angle-z": {
+                "name": "Angle Z",
+                "desc": "Z angle in degrees."
+              }
+            }
+          },
+          "SetRotationAnglesXY": {
+            "list-name": "Set rotation angles XY",
+            "display-text": "{my} Set rotation to [b]{0}, {1}[/b]",
+            "description": "Deprecated: set the X and Y rotation angles.",
+            "params": {
+              "angle-x": {
+                "name": "Angle X",
+                "desc": "X angle in degrees."
+              },
+              "angle-y": {
+                "name": "Angle Y",
+                "desc": "Y angle in degrees."
+              }
+            }
+          },
+          "SetScale": {
+            "list-name": "Set scale",
+            "display-text": "{my} Set scale to [i]{0}, {1}, {2}[/i]",
+            "description": "Legacy 3D scale (unsupported by the native port; stored only).",
+            "params": {
+              "scale-x": {
+                "name": "Scale X",
+                "desc": "X scale."
+              },
+              "scale-y": {
+                "name": "Scale Y",
+                "desc": "Y scale."
+              },
+              "scale-z": {
+                "name": "Scale Z",
+                "desc": "Z scale."
               }
             }
           }
         },
-        "conditions": {
-          "ConditionCombo": {
-            "list-name": "Sample Condition",
-            "display-text": "Sample Condition {0}",
-            "description": "This is a sample condition",
-            "params": {
-              "param1": {
-                "name": "Param1",
-                "desc": "This is a sample param",
-                "items": {
-                  "TRUE": "True",
-                  "FALSE": "False"
-                }
-              }
-            }
-          },
-          "Condition": {
-            "list-name": "Sample Condition",
-            "display-text": "Sample Condition {0}",
-            "description": "This is a sample condition",
-            "params": {
-              "param1": {
-                "name": "Param1",
-                "desc": "This is a sample param"
-              }
-            }
-          },
-          "Trigger": {
-            "list-name": "Sample Trigger",
-            "display-text": "Sample Trigger",
-            "description": "This is a sample trigger",
-            "params": {}
-          },
-          "SampleCondition": {
-            "list-name": "Sample Condition",
-            "display-text": "Sample Condition",
-            "description": "This is a sample condition",
-            "params": {}
-          }
-        },
+        "conditions": {},
         "expressions": {
-          "Expression2": {
-            "translated-name": "Expression2",
-            "description": "Sample Expression",
+          "AngleX": {
+            "translated-name": "AngleX",
+            "description": "X angle in degrees.",
             "params": {}
           },
-          "Expression": {
-            "translated-name": "Expression",
-            "description": "Sample Expression",
+          "AngleY": {
+            "translated-name": "AngleY",
+            "description": "Y angle in degrees.",
             "params": {}
           },
-          "SampleExpression": {
-            "translated-name": "SampleExpression",
-            "description": "This is a sample expression",
+          "AngleZ": {
+            "translated-name": "AngleZ",
+            "description": "Z angle in degrees.",
+            "params": {}
+          },
+          "OffsetX": {
+            "translated-name": "OffsetX",
+            "description": "Center offset X (legacy).",
+            "params": {}
+          },
+          "OffsetY": {
+            "translated-name": "OffsetY",
+            "description": "Center offset Y (legacy).",
+            "params": {}
+          },
+          "OffsetZ": {
+            "translated-name": "OffsetZ",
+            "description": "Center offset Z (legacy).",
+            "params": {}
+          },
+          "Quaternion": {
+            "translated-name": "Quaternion",
+            "description": "The quaternion as a JSON array string (identity when quaternion mode is off).",
+            "params": {}
+          },
+          "ScaleX": {
+            "translated-name": "ScaleX",
+            "description": "Scale X (legacy).",
+            "params": {}
+          },
+          "ScaleY": {
+            "translated-name": "ScaleY",
+            "description": "Scale Y (legacy).",
+            "params": {}
+          },
+          "ScaleZ": {
+            "translated-name": "ScaleZ",
+            "description": "Scale Z (legacy).",
             "params": {}
           }
         }
