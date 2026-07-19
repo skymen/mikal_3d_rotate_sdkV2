@@ -3,5 +3,10 @@
     "added": "Initial release.",
     "changed": "",
     "fixed": ""
+  },
+  "2.0.0.0": {
+    "added": "port to v2 in compat mode",
+    "changed": "",
+    "fixed": ""
   }
 }
